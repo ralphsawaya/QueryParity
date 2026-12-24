@@ -1,0 +1,27 @@
+{
+  "name": "queryparity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verify that application queries return the same results on two MongoDB versions.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.24.0"
+  },
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @queryparity/shared && npm run build -w @queryparity/server && npm run build -w @queryparity/web",
+    "start": "node packages/server/dist/index.js",
+    "dev": "node scripts/dev.mjs",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck -w @queryparity/shared && npm run typecheck -w @queryparity/server && npm run typecheck -w @queryparity/web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": "8.0",
+  "description": "Behaviour changes when upgrading to MongoDB 8.0 from an earlier version.",
+  "rules": [
+    {
+      "id": "null-equality-undefined",
+      "severity": "high",
+      "title": "Equality with null no longer matches undefined",
+      "explanation": "From 8.0, a filter such as { field: null } or { field: { $in: [null, ...] } } matches documents where the field is null or missing, but no longer those where it holds the deprecated BSON type undefined. $ne: null and $nin: [null] change the other way round and now return these documents. Results differ only if the collection contains undefined values; check with { field: { $type: \"undefined\" } }.",
+      "when": {
+        "predicate": {
+          "operator": ["$eq", "$in", "$ne", "$nin"],
+          "valueType": "null"
+        }
+      }
+    },
+    {
+      "id": "lookup-null-undefined",
+      "severity": "medium",
+      "title": "$lookup no longer joins null with undefined",
+      "explanation": "A $lookup with localField and foreignField is an equality match. From 8.0, a local value that is null or missing no longer joins foreign documents whose field holds the deprecated BSON type undefined, and an undefined local value no longer joins null or missing foreign fields. The joined array can be shorter on 8.0 if either collection contains undefined values.",
+      "when": {
+        "stage": "$lookup",
+        "has": ["localField", "foreignField"]
+      }
+    }
+  ]
+}

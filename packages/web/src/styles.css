@@ -1,0 +1,189 @@
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import 'tailwindcss';
+
+/*
+ * Design tokens.
+ *
+ * Two hues carry meaning across the whole interface: cobalt is always the source cluster, plum is
+ * always the target cluster. Status colours are kept apart from them, and every status also has
+ * its own glyph, so nothing relies on colour alone.
+ */
+@theme {
+  --font-display: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+
+  --color-paper: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-sunk: #eaeef3;
+  --color-ink: #17202b;
+  --color-ink-2: #4c5866;
+  --color-ink-3: #7a8594;
+  --color-line: #d6dce5;
+  --color-line-2: #e6eaf0;
+
+  --color-deck: #17202b;
+  --color-deck-2: #212c3a;
+  --color-deck-line: #34414f;
+  --color-deck-ink: #e8edf3;
+  --color-deck-ink-2: #9aa7b6;
+
+  --color-source: #2456c8;
+  --color-source-soft: #e7eefc;
+  --color-source-lit: #7ea2f5;
+  --color-target: #8a3fb8;
+  --color-target-soft: #f4eafa;
+  --color-target-lit: #cb97ee;
+
+  --color-match: #197a52;
+  --color-match-soft: #e2f3eb;
+  --color-mismatch: #c8321f;
+  --color-mismatch-soft: #fcebe7;
+  --color-inconclusive: #9a6400;
+  --color-inconclusive-soft: #fbf1d9;
+  --color-error: #8c1d5b;
+  --color-error-soft: #f8e6ef;
+  --color-skipped: #5c6875;
+  --color-skipped-soft: #e9edf1;
+  --color-untested: #a4aebb;
+
+  --color-risk-high: #c8321f;
+  --color-risk-medium: #9a6400;
+  --color-risk-low: #4c5866;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01', 'cv05';
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-source);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  .deck :focus-visible {
+    outline-color: #ffffff;
+  }
+  ::selection {
+    background: #cfdcf8;
+  }
+  code,
+  pre,
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    font-size: 12.5px;
+  }
+  dialog {
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(23 32 43 / 0.45);
+  }
+}
+
+@layer components {
+  /* Display face: wide grotesque, used for the name, versions and headings only. */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Syntax tints for values shown in shell notation. */
+  .tok-str {
+    color: #0f6b4a;
+  }
+  .tok-num {
+    color: #1d4fbf;
+  }
+  .tok-kw {
+    color: #8c1d5b;
+  }
+  .tok-type {
+    color: #7a4a00;
+  }
+  .tok-dim {
+    color: var(--color-ink-3);
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c3cbd6 transparent;
+  }
+
+  @keyframes track-flow {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+  .track-live {
+    stroke-dasharray: 4 4;
+    animation: track-flow 0.9s linear infinite;
+  }
+  @keyframes bar-stripes {
+    to {
+      background-position: 24px 0;
+    }
+  }
+  .bar-live {
+    background-image: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.28) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgb(255 255 255 / 0.28) 50%,
+      rgb(255 255 255 / 0.28) 75%,
+      transparent 75%
+    );
+    background-size: 24px 24px;
+    animation: bar-stripes 0.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track-live,
+    .bar-live {
+      animation: none;
+    }
+    * {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
